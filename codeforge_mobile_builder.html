@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodeForge — Mobile Builder</title>
+<style>
+:root{--bg:#090d18;--panel:#111a2b;--panel2:#172238;--line:#263653;--text:#eef4ff;--muted:#9aabc6;--blue:#6c8cff;--cyan:#49d7d0;--green:#65d6a0;--orange:#ffbd69}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1a2d54 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial}
+.wrap{max-width:1100px;margin:auto;padding:28px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#07111e;font-weight:900;font-size:20px}.pill{border:1px solid #355078;color:#b9cbff;border-radius:30px;padding:6px 11px;font-size:12px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 12px;letter-spacing:-1.5px}h1 span{background:linear-gradient(90deg,#8ea7ff,#5ce0d4);color:transparent;background-clip:text}.intro{color:var(--muted);max-width:720px;margin:0 0 25px}
+.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.panel{background:linear-gradient(180deg,#141f34,#101827);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 15px 45px #0003}.panel h2{font-size:17px;margin:0 0 16px}.section{margin-bottom:20px}.label{display:block;color:#c4d1e7;font-weight:650;font-size:13px;margin:0 0 8px}
+select,input[type=text]{width:100%;background:#0b1322;border:1px solid #30415f;color:var(--text);border-radius:10px;padding:12px;font:inherit;outline:none}select:focus,input:focus{border-color:var(--blue)}
+.targets{display:grid;grid-template-columns:1fr 1fr;gap:10px}.target{border:1px solid #30415f;background:#0c1525;padding:13px;border-radius:12px;display:flex;gap:10px;align-items:center;cursor:pointer}.target:has(input:checked){border-color:var(--blue);background:#182748}.target input{accent-color:var(--blue);width:17px;height:17px}.target strong{display:block}.target small{color:var(--muted)}
+.drop{border:1.5px dashed #49618a;border-radius:14px;background:#0b1424;padding:25px;text-align:center;cursor:pointer;transition:.2s}.drop:hover,.drop.drag{border-color:var(--cyan);background:#102332}.drop .up{font-size:28px}.drop b{display:block;margin:5px 0}.drop small{color:var(--muted)}#files{display:none}.filelist{margin-top:10px;color:#b8c9e4;font-size:13px;overflow-wrap:anywhere}
+button{border:0;border-radius:11px;padding:12px 16px;font:700 14px inherit;cursor:pointer}.primary{background:linear-gradient(100deg,#718cff,#4acfc8);color:#07111e;width:100%;margin-top:8px}.secondary{background:#1b2a43;color:#dce8ff;border:1px solid #354969}.hint{font-size:12px;color:var(--muted);margin-top:8px}
+.status{display:flex;gap:10px;align-items:flex-start;background:#102b29;border:1px solid #245d55;border-radius:12px;padding:13px;margin:15px 0;color:#c7f4e4;font-size:13px}.status .dot{width:8px;height:8px;background:var(--green);border-radius:50%;margin-top:6px;flex:none}
+.result{background:#0a1220;border:1px solid #2c3e5d;border-radius:13px;padding:15px;margin-top:14px;display:none}.result h3{margin:0 0 8px;font-size:15px}.result pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b8d4ff;font:12px/1.55 ui-monospace,monospace;margin:10px 0}.warning{background:#302414;border:1px solid #76532c;color:#ffdfb1;border-radius:12px;padding:13px;font-size:13px;margin-top:14px}.tag{display:inline-block;font-size:11px;color:#b8c9e4;background:#1d2b42;padding:4px 8px;border-radius:20px;margin:3px 3px 0 0}
+.sideblock{padding:13px 0;border-bottom:1px solid var(--line)}.sideblock:last-child{border:0;padding-bottom:0}.sideblock b{display:block;margin-bottom:4px}.sideblock p{color:var(--muted);font-size:13px;margin:0}.steps{padding-left:19px;color:var(--muted);font-size:13px}.steps li{margin:8px 0}.footer{text-align:center;color:#70819e;font-size:12px;margin-top:24px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.top{margin-bottom:23px}.wrap{padding:20px 13px 40px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">CF</div>CodeForge <span style="color:#8396b6;font-weight:500">/ Mobile Builder</span></div><span class="pill">LOCAL DEMO · v1.0</span></header>
+<h1>Твій код.<br><span>Твій мобільний додаток.</span></h1>
+<p class="intro">Підготуй план збірки для Android та iOS: обери мову, платформу й додай файли проєкту. Інструмент проаналізує вибір і покаже потрібний шлях до APK або IPA.</p>
+<div class="layout">
+<main class="panel">
+<h2>01 / Налаштування проєкту</h2>
+<div class="section"><label class="label" for="lang">Мова програмування / технологія</label>
+<select id="lang">
+<option value="flutter">Dart (Flutter) — Android + iOS</option>
+<option value="cpp">C++ — рушій / бібліотека / ігрова логіка</option>
+<option value="cppflutter">C++ + Flutter — спільний UI та C++ через FFI</option>
+<option value="kotlin">Kotlin — Android</option><option value="java">Java — Android</option>
+<option value="swift">Swift — iOS</option><option value="js">JavaScript / TypeScript</option>
+<option value="react">React Native (JS / TS)</option><option value="python">Python</option>
+<option value="csharp">C# / .NET MAUI або Unity</option><option value="html">HTML / CSS / JavaScript</option>
+<option value="other">Інша мова / наявний проєкт</option></select></div>
+<div class="section"><label class="label">Цільова платформа</label><div class="targets">
+<label class="target"><input type="checkbox" id="android" checked><span><strong>Android</strong><small>APK / AAB</small></span></label>
+<label class="target"><input type="checkbox" id="ios" checked><span><strong>iPhone / iOS</strong><small>IPA / App Store</small></span></label>
+</div></div>
+<div class="section"><label class="label" for="name">Назва додатка</label><input id="name" type="text" value="MyMobileApp" maxlength="40"></div>
+<div class="section"><label class="label">Файли твого проєкту</label>
+<div class="drop" id="drop"><div class="up">⇧</div><b>Натисни або перетягни файли сюди</b><small>Можна додати кілька файлів або архів ZIP. Вміст залишається у браузері.</small><input id="files" type="file" multiple></div><div class="filelist" id="filelist">Файли ще не вибрано.</div></div>
+<button class="primary" id="build">Згенерувати план збірки →</button>
+<div class="hint">Це браузерний помічник: він не компілює код на сервері й не створює готові APK/IPA самостійно.</div>
+<div class="result" id="result"><h3 id="resultTitle">План збірки</h3><div id="summary"></div><pre id="commands"></pre><button class="secondary" id="copy">Копіювати команди</button> <button class="secondary" id="download">Завантажити build-plan.txt</button></div>
+</main>
+<aside class="panel">
+<h2>02 / Що важливо знати</h2>
+<div class="status"><span class="dot"></span><div><b>Один HTML-файл не може перетворити будь-яку мову напряму в APK та IPA.</b><br>Для цього потрібні компілятори, SDK, залежності й система збірки.</div></div>
+<div class="sideblock"><b><span class="tag">Найкраще для двох платформ</span></b><b>Dart + Flutter</b><p>Один Flutter-проєкт може збиратися для Android та iOS. Для iOS-збірки потрібен macOS із Xcode.</p></div>
+<div class="sideblock"><b>C++ разом із Flutter</b><p>Flutter відповідає за інтерфейс, а C++ можна під'єднати через FFI для швидкої логіки. Це не автоматичне перетворення C++-гри на Flutter-додаток.</p></div>
+<div class="sideblock"><b>Інші мови</b><p>Потрібен відповідний фреймворк або перенесення логіки. Наприклад, Python чи звичайний C++ не стають нативним мобільним додатком одним натисканням.</p></div>
+<h2 style="margin-top:22px">03 / Як отримати файл</h2>
+<ol class="steps"><li>Підготуй повний вихідний проєкт, не лише один файл.</li><li>Відкрий його у відповідному середовищі розробки.</li><li>Встанови Android SDK або Xcode та потрібні залежності.</li><li>Збери APK/AAB або IPA і перевір додаток на пристрої.</li></ol>
+<div class="warning">Для iOS потрібен Mac із Xcode та підписанням. На Android можна зібрати APK за допомогою Android SDK/Gradle або Flutter SDK.</div>
+</aside>
+</div>
+<div class="footer">CodeForge — локальний помічник для підготовки мобільної збірки. Файли не завантажуються в інтернет.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id), files=$('files'), drop=$('drop');
+let selected=[];
+function showFiles(list){selected=[...list];$('filelist').textContent=selected.length?selected.map(f=>`${f.name} (${(f.size/1024).toFixed(1)} KB)`).join(' · '):'Файли ще не вибрано.'}
+drop.onclick=()=>files.click();files.onchange=()=>showFiles(files.files);
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');showFiles(e.dataTransfer.files)};
+function plan(){
+ const lang=$('lang').value, a=$('android').checked, i=$('ios').checked, name=$('name').value.trim()||'MyMobileApp';
+ if(!a&&!i){alert('Обери Android, iOS або обидві платформи.');return}
+ const commands=[];
+ let title='',notes='';
+ if(lang==='flutter'||lang==='cppflutter'){
+ title=lang==='flutter'?'Dart / Flutter':'C++ + Flutter (FFI)';
+ notes=lang==='flutter'?'Flutter-проєкт має містити pubspec.yaml та каталог lib/.':'Потрібен Flutter-проєкт, а C++-код треба оформити як native library та підключити через Dart FFI.';
+ commands.push('flutter pub get');
+ if(a)commands.push('flutter build apk --release','// Для публікації в Google Play: flutter build appbundle --release');
+ if(i)commands.push('flutter build ipa --release  // запускати на macOS із Xcode');
+ }else if(lang==='cpp'){
+ title='C++';
+ notes='C++ — це вихідний код, а не готовий мобільний проєкт. Для гри зазвичай потрібен рушій (наприклад, Unreal або Cocos2d-x) чи власна Android/iOS native-збірка.';
+ commands.push('// Відкрий повний C++-проєкт у вибраному рушії або CMake toolchain.','// Android: Android NDK + Gradle/CMake.','// iOS: Xcode + iOS toolchain (потрібен Mac).');
+ }else if(lang==='kotlin'||lang==='java'){
+ title=lang==='kotlin'?'Kotlin / Android':'Java / Android';
+ notes='Це нативні Android-технології. Для iOS потрібен окремий клієнт або спільний кросплатформний фреймворк.';
+ commands.push('./gradlew assembleRelease','./gradlew bundleRelease');
+ if(i)commands.push('// iOS не збирається з цього Android-проєкту напряму.');
+ }else if(lang==='swift'){
+ title='Swift / iOS';notes='Swift — нативний шлях для iOS. Для Android потрібна окрема реалізація.';commands.push('// Відкрий .xcodeproj або .xcworkspace у Xcode.','// Product → Archive → Distribute App');
+ }else if(lang==='react'||lang==='js'){
+ title='JavaScript / React Native';notes='Для мобільної збірки потрібен React Native/Expo-проєкт; звичайна папка JS сама по собі не є застосунком.';
+ commands.push('npm install','// Expo: npx expo run:android','// iOS: npx expo run:ios (потрібен macOS/Xcode)');
+ }else if(lang==='python'){
+ title='Python';notes='Python-код потребує мобільного фреймворку (наприклад, Kivy або BeeWare) та відповідної конфігурації. Звичайний .py не конвертується напряму.';
+ commands.push('// Спочатку підготуй проєкт Kivy/BeeWare.','// Android-збірка може використовувати Buildozer у Linux.','// iOS потребує окремого toolchain на macOS.');
+ }else if(lang==='csharp'){
+ title='C# / .NET MAUI або Unity';notes='Потрібен проєкт .NET MAUI або Unity, а не лише окремий .cs-файл.';
+ commands.push('dotnet workload restore','dotnet publish -f net8.0-android -c Release','// iOS: dotnet publish -f net8.0-ios -c Release (Mac/Xcode)');
+ }else if(lang==='html'){
+ title='HTML / CSS / JavaScript';notes='Вебсайт можна загорнути у Capacitor або зробити PWA. Це не автоматичне перетворення будь-якого сайту на повністю нативний застосунок.';
+ commands.push('npm install @capacitor/core @capacitor/cli','npx cap add android','npx cap add ios','npx cap sync');
+ }else{
+ title='Інший проєкт';notes='Вкажи конкретний фреймворк і підготуй повний проєкт. Універсального компілятора всіх мов у APK/IPA не існує.';
+ commands.push('// Визнач мобільний фреймворк для цієї мови.','// Налаштуй Android SDK / iOS toolchain та залежності.');
+ }
+ const platforms=[a?'Android':'',i?'iOS':''].filter(Boolean).join(' + ');
+ $('resultTitle').textContent='План: '+title;
+ $('summary').innerHTML=`<p><b>Додаток:</b> ${escapeHtml(name)} · <b>Платформи:</b> ${platforms}</p><p>${escapeHtml(notes)}</p><p><b>Додані файли:</b> ${selected.length?selected.map(f=>escapeHtml(f.name)).join(', '):'не додано'}</p>`;
+ $('commands').textContent=commands.join('\n');
+ $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('build').onclick=plan;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('commands').textContent);$('copy').textContent='Скопійовано ✓';setTimeout(()=>$('copy').textContent='Копіювати команди',1600)}catch(e){alert('Не вдалося скопіювати. Виділи команди вручну.')}};
+$('download').onclick=()=>{const t=$('resultTitle').textContent+'\n'+$('summary').innerText+'\n\n'+$('commands').textContent;const blob=new Blob([t],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='build-plan.txt';a.click();URL.revokeObjectURL(u)};
+</script>
+</body></html>
